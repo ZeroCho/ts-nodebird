@@ -10,8 +10,7 @@ import Image from '../models/image';
 const router = express.Router();
 
 router.get('/', isLoggedIn, (req, res) => {
-    const user = req.user!.toJSON() as User;
-    delete user.password;
+    const { password, ...user } = req.user!.toJSON() as User;
     return res.json(user);
 });
 
@@ -83,6 +82,7 @@ router.post('/login', isNotLoggedIn, (req, res, next) => {
 router.post('/logout', isLoggedIn, (req, res, next) => {
   req.logout(error => {
     if (error) return next(error);
+    if (!req.session) return res.send('logout 성공');
     req.session.destroy(error => {
       if (error) return next(error);
       res.send('logout 성공');
@@ -136,8 +136,8 @@ router.get<any, any, any, { limit: string, offset: string }>('/:id/followings', 
         if (!user) return res.status(404).send('no user');
         const followings = await user.getFollowings({
             attributes: ['id', 'nickname'],
-            limit: parseInt(req.query.limit, 10),
-            offset: parseInt(req.query.offset, 10),
+            limit: parseInt(String(req.query.limit), 10),
+            offset: parseInt(String(req.query.offset), 10),
         })
         return res.json(followings);
     } catch (e) {
@@ -154,8 +154,8 @@ router.get<any, any, any, { limit: string, offset: string }>('/:id/followers', i
         if (!user) return res.status(404).send('no user');
         const followers = await user.getFollowers({
             attributes: ['id', 'nickname'],
-            limit: parseInt(req.query.limit, 10),
-            offset: parseInt(req.query.offset, 10),
+            limit: parseInt(String(req.query.limit), 10),
+            offset: parseInt(String(req.query.offset), 10),
         })
         return res.json(followers);
     } catch (e) {

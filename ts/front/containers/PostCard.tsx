@@ -2,7 +2,8 @@ import React, { FC, memo, useCallback, useState } from 'react';
 import { Avatar, Button, Card, Comment, List, Popover } from 'antd';
 import { HeartTwoTone, MessageOutlined, RetweetOutlined, HeartOutlined, EllipsisOutlined } from '@ant-design/icons';
 import Link from 'next/link';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
+import { useAppSelector } from '../hooks/useAppSelector';
 import styled from 'styled-components';
 import moment from 'moment';
 import Post from '../../back/models/post';
@@ -31,7 +32,7 @@ interface Props {
 
 const PostCard: FC<Props> = memo(({ post }) => {
   const [commentFormOpened, setCommentFormOpened] = useState(false);
-  const id = useSelector((state) => state.user.me && state.user.me.id);
+  const id = useAppSelector((state) => state.user.me && state.user.me.id);
   const dispatch = useDispatch();
 
   const liked = id && post.Likers && post.Likers.find((v) => v.id === id);
@@ -122,7 +123,7 @@ const PostCard: FC<Props> = memo(({ post }) => {
                   ? (
                     <>
                       <Button>수정</Button>
-                      <Button type="danger" onClick={onRemovePost(post.id)}>삭제</Button>
+                      <Button danger onClick={onRemovePost(post.id)}>삭제</Button>
                     </>
                   )
                   : <Button>신고</Button>}

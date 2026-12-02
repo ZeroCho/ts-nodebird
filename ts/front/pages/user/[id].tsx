@@ -1,13 +1,13 @@
 import React from 'react';
-import { useSelector } from 'react-redux';
+import { useAppSelector } from '../../hooks/useAppSelector';
 import { Avatar, Card } from 'antd';
 import { LOAD_USER_POSTS_REQUEST } from '../../reducers/post';
 import { LOAD_USER_REQUEST } from '../../reducers/user';
 import PostCard from '../../containers/PostCard';
 
 const User = () => {
-  const { mainPosts } = useSelector((state) => state.post);
-  const { userInfo } = useSelector((state) => state.user);
+  const { mainPosts } = useAppSelector((state) => state.post);
+  const { userInfo } = useAppSelector((state) => state.user);
 
   return (
     <div>

@@ -22,7 +22,7 @@ export default () => {
       return done(null, false, { message: '비밀번호가 틀립니다.' });
     } catch (err) {
       console.error(err);
-      return done(err);
+      return done(err instanceof Error ? err : new Error(String(err)));
     }
   }))
 };

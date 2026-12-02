@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect } from 'react';
 import PropTypes from 'prop-types';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
+import { useAppSelector } from '../../hooks/useAppSelector';
 import { useRouter } from 'next/router';
 
 import { LOAD_HASHTAG_POSTS_REQUEST } from '../../reducers/post';
@@ -11,7 +12,7 @@ const Hashtag = ({ tag }) => {
   const dispatch = useDispatch();
   const { id } = router.query;
 
-  const { mainPosts, hasMorePost } = useSelector((state) => state.post);
+  const { mainPosts, hasMorePost } = useAppSelector((state) => state.post);
 
   const onScroll = useCallback(() => {
     if (window.scrollY + document.documentElement.clientHeight > document.documentElement.scrollHeight - 300) {

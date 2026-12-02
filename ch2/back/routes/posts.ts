@@ -9,10 +9,10 @@ const router = express.Router();
 router.get<any, any, any, { lastId: string, limit: string }>('/', async (req, res, next) => {
   try {
     let where = {};
-    if (parseInt(req.query.lastId, 10)) {
+    if (parseInt(String(req.query.lastId), 10)) {
       where = {
         id: {
-          [Sequelize.Op.lt]: parseInt(req.query.lastId, 10), // less than
+          [Sequelize.Op.lt]: parseInt(String(req.query.lastId), 10), // less than
         },
       };
     }
@@ -38,7 +38,7 @@ router.get<any, any, any, { lastId: string, limit: string }>('/', async (req, re
         }],
       }],
       order: [['createdAt', 'DESC']], // DESC는 내림차순, ASC는 오름차순
-      limit: parseInt(req.query.limit, 10),
+      limit: parseInt(String(req.query.limit), 10),
     });
     return res.json(posts);
   } catch (err) {

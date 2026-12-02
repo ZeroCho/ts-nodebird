@@ -1,7 +1,7 @@
 import React, { FC, ReactElement } from 'react';
 import Link from 'next/link';
 import { Col, Input, Menu, Row } from 'antd';
-import { useSelector } from 'react-redux';
+import { useAppSelector } from '../hooks/useAppSelector';
 import Router from 'next/router';
 import LoginForm from '../containers/LoginForm';
 import UserProfile from '../containers/UserProfile';
@@ -11,7 +11,7 @@ interface Props {
 }
 
 const AppLayout: FC<Props> = ({ children }) => {
-  const { me } = useSelector((state) => state.user);
+  const { me } = useAppSelector((state) => state.user);
 
   const onSearch = (value) => {
     Router.push({ pathname: '/hashtag', query: { tag: value } }, `/hashtag/${value}`);

@@ -40,7 +40,7 @@ router.post('/', isLoggedIn, upload.none(), async (req, res, next) => { // POST 
       UserId: req.user!.id,
     });
     if (hashtags) {
-      const promises = hashtags.map<Bluebird<[Hashtag, boolean]>>((tag: string) => Hashtag.findOrCreate({
+      const promises = hashtags.map((tag: string) => Hashtag.findOrCreate({
         where: { name: tag.slice(1).toLowerCase() },
       }));
       const result = await Promise.all(promises);
@@ -49,7 +49,7 @@ router.post('/', isLoggedIn, upload.none(), async (req, res, next) => { // POST 
     }
     if (req.body.image) { // 이미지 주소를 여러개 올리면 image: [주소1, 주소2]
       if (Array.isArray(req.body.image)) {
-        const promises: Bluebird<Image>[] = req.body.image.map((image: string) => Image.create({ src: image }));
+        const promises: Promise<Image>[] = req.body.image.map((image: string) => Image.create({ src: image }));
         const images = await Promise.all(promises);
         await newPost.addImages(images);
       } else { // 이미지를 하나만 올리면 image: 주소1

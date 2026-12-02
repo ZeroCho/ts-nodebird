@@ -1,5 +1,6 @@
 import React, { useCallback } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
+import { useAppSelector } from '../hooks/useAppSelector';
 
 import NicknameEditForm from '../containers/NicknameEditForm';
 import {
@@ -14,8 +15,8 @@ import FollowList from '../components/FollowList';
 
 const Profile = () => {
   const dispatch = useDispatch();
-  const { followingList, followerList, hasMoreFollower, hasMoreFollowing } = useSelector((state) => state.user);
-  const { mainPosts } = useSelector((state) => state.post);
+  const { followingList, followerList, hasMoreFollower, hasMoreFollowing } = useAppSelector((state) => state.user);
+  const { mainPosts } = useAppSelector((state) => state.post);
 
   const onUnfollow = useCallback((userId) => () => {
     dispatch({

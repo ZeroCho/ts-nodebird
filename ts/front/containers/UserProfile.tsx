@@ -1,11 +1,12 @@
 import { Avatar, Button, Card } from 'antd';
 import React, { useCallback } from 'react';
 import Link from 'next/link';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
+import { useAppSelector } from '../hooks/useAppSelector';
 import { LOG_OUT_REQUEST } from '../reducers/user';
 
 const UserProfile = () => {
-  const { me } = useSelector((state) => state.user);
+  const { me } = useAppSelector((state) => state.user);
   const dispatch = useDispatch();
 
   const onLogout = useCallback(() => {
