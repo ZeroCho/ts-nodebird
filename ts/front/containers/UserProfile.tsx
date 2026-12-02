@@ -18,31 +18,31 @@ const UserProfile = () => {
     <Card
       actions={[
         <Link href="/profile" prefetch key="twit">
-          <a>
-            <div>
-              짹짹
-              <br />
-              {me.Posts.length}
-            </div>
-          </a>
+
+          <div>
+            짹짹
+            <br />
+            {me.Posts.length}
+          </div>
+
         </Link>,
         <Link href="/profile" prefetch key="following">
-          <a>
-            <div>
-              팔로잉
-              <br />
-              {me.Followings.length}
-            </div>
-          </a>
+
+          <div>
+            팔로잉
+            <br />
+            {me.Followings.length}
+          </div>
+
         </Link>,
         <Link href="/profile" prefetch key="follower">
-          <a>
-            <div>
-              팔로워
-              <br />
-              {me.Followers.length}
-            </div>
-          </a>
+
+          <div>
+            팔로워
+            <br />
+            {me.Followers.length}
+          </div>
+
         </Link>,
       ]}
     >

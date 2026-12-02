@@ -147,7 +147,7 @@ const PostCard: FC<Props> = memo(({ post }) => {
                     href={{ pathname: '/user', query: { id: post.Retweet.User.id } }}
                     as={`/user/${post.Retweet.User.id}`}
                   >
-                    <a><Avatar>{post.Retweet.User.nickname[0]}</Avatar></a>
+                    <Avatar>{post.Retweet.User.nickname[0]}</Avatar>
                   </Link>
                 )}
                 title={post.Retweet.User.nickname}
@@ -161,7 +161,7 @@ const PostCard: FC<Props> = memo(({ post }) => {
               <Card.Meta
                 avatar={(
                   <Link href={{ pathname: '/user', query: { id: post.User.id } }} as={`/user/${post.User.id}`}>
-                    <a><Avatar>{post.User.nickname[0]}</Avatar></a>
+                    <Avatar>{post.User.nickname[0]}</Avatar>
                   </Link>
                 )}
                 title={post.User.nickname}
@@ -183,7 +183,7 @@ const PostCard: FC<Props> = memo(({ post }) => {
                   author={item.User.nickname}
                   avatar={(
                     <Link href={{ pathname: '/user', query: { id: item.User.id } }} as={`/user/${item.User.id}`}>
-                      <a><Avatar>{item.User.nickname[0]}</Avatar></a>
+                      <Avatar>{item.User.nickname[0]}</Avatar>
                     </Link>
                   )}
                   content={item.content}
