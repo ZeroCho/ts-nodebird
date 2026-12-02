@@ -53,6 +53,7 @@
     "sequelize": {
       "uuid": "^11.1.1"
     },
-    "@types/serve-static@^1": "^1.15.10"
+    "@types/serve-static@^1": "^1.15.10",
+    "minimatch@>=7 <11.0.8": "^11.0.8"
   }
 }
