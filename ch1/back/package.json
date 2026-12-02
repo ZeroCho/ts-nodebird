@@ -33,7 +33,7 @@
     "helmet": "^3.21.3",
     "hpp": "^0.2.3",
     "morgan": "^1.10.0",
-    "mysql2": "^2.1.0",
+    "mysql2": "^3.26.0",
     "passport": "^0.4.1",
     "passport-local": "^1.0.0",
     "sequelize": "^6.29.0",
