@@ -10,8 +10,7 @@ import { isLoggedIn } from './middleware';
 const router = express.Router();
 
 router.get('/', isLoggedIn, (req, res) => { // /api/user/
-  const user = req.user!.toJSON() as User;
-  delete user.password;
+  const { password, ...user } = req.user!.toJSON() as User;
   return res.json(user);
 });
 
@@ -76,25 +75,25 @@ router.get('/:id', async (req, res, next) => { // 남의 정보 가져오는 것
   }
 });
 
-router.post('/logout', (req, res) => { // /api/user/logout
-  req.logout();
-  if (req.session) {
-    req.session.destroy((err) => {
+router.post('/logout', (req, res, next) => {
+  req.logout(error => {
+    if (error) return next(error);
+    if (!req.session) return res.send('logout 성공');
+    req.session.destroy(error => {
+      if (error) return next(error);
       res.send('logout 성공');
     });
-  } else {
-    res.send('logout 성공');
-  }
+  });
 });
 
 router.post('/login', (req, res, next) => { // POST /api/user/login
-  passport.authenticate('local', (err, user, info) => {
+  passport.authenticate('local', (err: Error | null, user: User | false, info?: { message?: string }) => {
     if (err) {
       console.error(err);
       return next(err);
     }
-    if (info) {
-      return res.status(401).send(info.reason);
+    if (!user || info) {
+      return res.status(401).send(info?.message);
     }
     return req.login(user, async (loginErr) => {
       try {
@@ -135,8 +134,8 @@ router.get('/:id/followings', isLoggedIn, async (req, res, next) => { // /api/us
     if (!user) return res.status(404).send('no user');
     const followers = await user.getFollowings({
       attributes: ['id', 'nickname'],
-      limit: parseInt(req.query.limit, 10),
-      offset: parseInt(req.query.offset, 10),
+      limit: parseInt(String(req.query.limit), 10),
+      offset: parseInt(String(req.query.offset), 10),
     });
     return res.json(followers);
   } catch (e) {
@@ -153,8 +152,8 @@ router.get('/:id/followers', isLoggedIn, async (req, res, next) => { // /api/use
     if (!user) return res.status(404).send('no user');
     const followers = await user.getFollowers({
       attributes: ['id', 'nickname'],
-      limit: parseInt(req.query.limit, 10),
-      offset: parseInt(req.query.offset, 10),
+      limit: parseInt(String(req.query.limit), 10),
+      offset: parseInt(String(req.query.offset), 10),
     });
     return res.json(followers);
   } catch (e) {

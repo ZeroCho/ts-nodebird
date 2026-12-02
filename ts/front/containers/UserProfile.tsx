@@ -1,11 +1,12 @@
 import { Avatar, Button, Card } from 'antd';
 import React, { useCallback } from 'react';
 import Link from 'next/link';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
+import { useAppSelector } from '../hooks/useAppSelector';
 import { LOG_OUT_REQUEST } from '../reducers/user';
 
 const UserProfile = () => {
-  const { me } = useSelector((state) => state.user);
+  const { me } = useAppSelector((state) => state.user);
   const dispatch = useDispatch();
 
   const onLogout = useCallback(() => {
@@ -18,31 +19,31 @@ const UserProfile = () => {
     <Card
       actions={[
         <Link href="/profile" prefetch key="twit">
-          <a>
-            <div>
-              짹짹
-              <br />
-              {me.Posts.length}
-            </div>
-          </a>
+
+          <div>
+            짹짹
+            <br />
+            {me.Posts.length}
+          </div>
+
         </Link>,
         <Link href="/profile" prefetch key="following">
-          <a>
-            <div>
-              팔로잉
-              <br />
-              {me.Followings.length}
-            </div>
-          </a>
+
+          <div>
+            팔로잉
+            <br />
+            {me.Followings.length}
+          </div>
+
         </Link>,
         <Link href="/profile" prefetch key="follower">
-          <a>
-            <div>
-              팔로워
-              <br />
-              {me.Followers.length}
-            </div>
-          </a>
+
+          <div>
+            팔로워
+            <br />
+            {me.Followers.length}
+          </div>
+
         </Link>,
       ]}
     >

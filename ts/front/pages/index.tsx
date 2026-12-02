@@ -1,12 +1,13 @@
 import React, { useEffect, useCallback, useRef } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
+import { useDispatch } from 'react-redux';
+import { useAppSelector } from '../hooks/useAppSelector';
 import PostForm from '../containers/PostForm';
 import PostCard from '../containers/PostCard';
 import { LOAD_MAIN_POSTS_REQUEST } from '../reducers/post';
 
 const Home = () => {
-  const { me } = useSelector((state) => state.user);
-  const { mainPosts, hasMorePost } = useSelector((state) => state.post);
+  const { me } = useAppSelector((state) => state.user);
+  const { mainPosts, hasMorePost } = useAppSelector((state) => state.post);
   const dispatch = useDispatch();
   const countRef = useRef([]);
 

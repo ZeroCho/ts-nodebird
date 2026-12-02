@@ -1,6 +1,6 @@
 import * as path from 'path';
 import * as express from 'express';
-import * as AWS from 'aws-sdk';
+import { S3Client } from '@aws-sdk/client-s3';
 import * as multer from 'multer';
 import * as multerS3 from 'multer-s3';
 import * as Bluebird from 'bluebird';
@@ -14,15 +14,16 @@ import { isLoggedIn } from './middleware';
 
 const router = express.Router();
 
-AWS.config.update({
+const accessKeyId = process.env.S3_ACCESS_KEY_ID;
+const secretAccessKey = process.env.S3_SECRET_ACCESS_KEY;
+const s3 = new S3Client({
   region: 'ap-northeast-2',
-  accessKeyId: process.env.S3_ACCESS_KEY_ID,
-  secretAccessKey: process.env.S3_SECRET_ACCESS_KEY,
+  credentials: accessKeyId && secretAccessKey ? { accessKeyId, secretAccessKey } : undefined,
 });
 
 const upload = multer({
   storage: multerS3({
-    s3: new AWS.S3(),
+    s3,
     bucket: 'react-nodebird',
     key(req, file, cb) {
       cb(null, `original/${+new Date()}${path.basename(file.originalname)}`);
@@ -39,7 +40,7 @@ router.post('/', isLoggedIn, upload.none(), async (req, res, next) => { // POST 
       UserId: req.user!.id,
     });
     if (hashtags) {
-      const promises = hashtags.map<Bluebird<[Hashtag, boolean]>>((tag: string) => Hashtag.findOrCreate({
+      const promises = hashtags.map((tag: string) => Hashtag.findOrCreate({
         where: { name: tag.slice(1).toLowerCase() },
       }));
       const result = await Promise.all(promises);
@@ -48,7 +49,7 @@ router.post('/', isLoggedIn, upload.none(), async (req, res, next) => { // POST 
     }
     if (req.body.image) { // 이미지 주소를 여러개 올리면 image: [주소1, 주소2]
       if (Array.isArray(req.body.image)) {
-        const promises: Bluebird<Image>[] = req.body.image.map((image: string) => Image.create({ src: image }));
+        const promises: Promise<Image>[] = req.body.image.map((image: string) => Image.create({ src: image }));
         const images = await Promise.all(promises);
         await newPost.addImages(images);
       } else { // 이미지를 하나만 올리면 image: 주소1

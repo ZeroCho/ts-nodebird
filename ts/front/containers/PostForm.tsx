@@ -1,12 +1,13 @@
 import React, { useCallback, useState, useEffect, useRef } from 'react';
 import { Form, Input, Button } from 'antd';
-import { useSelector, useDispatch } from 'react-redux';
+import { useDispatch } from 'react-redux';
+import { useAppSelector } from '../hooks/useAppSelector';
 import { ADD_POST_REQUEST, REMOVE_IMAGE, UPLOAD_IMAGES_REQUEST } from '../reducers/post';
 
 const PostForm = () => {
   const dispatch = useDispatch();
   const [text, setText] = useState('');
-  const { imagePaths, isAddingPost, postAdded } = useSelector((state) => state.post);
+  const { imagePaths, isAddingPost, postAdded } = useAppSelector((state) => state.post);
   const imageInput = useRef(null);
 
   useEffect(() => {

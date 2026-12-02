@@ -1,6 +1,6 @@
 import React, { FC, memo } from 'react';
 import { Button } from 'antd';
-import { useSelector } from 'react-redux';
+import { useAppSelector } from '../hooks/useAppSelector';
 import Post from '../../back/models/post';
 
 interface Props {
@@ -10,7 +10,7 @@ interface Props {
 }
 
 const FollowButton: FC<Props> = memo(({ post, onUnfollow, onFollow }) => {
-  const { me } = useSelector((state) => state.user);
+  const { me } = useAppSelector((state) => state.user);
   return !me || post.User.id === me.id
     ? null
     : me.Followings && me.Followings.find((v) => v.id === post.User.id)

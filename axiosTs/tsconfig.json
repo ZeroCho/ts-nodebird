@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
     "strict": true,
+    "moduleResolution": "node",
     "declaration": true,
     "lib": ["dom", "es2020"],
     "target": "es5",

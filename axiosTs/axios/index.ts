@@ -1,2 +1,3 @@
-export * as axios from './module';
+import * as axios from './module';
+export { axios };
 export default axios;

@@ -1,7 +1,8 @@
 import React, { useCallback } from 'react';
 import { Button, Form, Input } from 'antd';
 import Link from 'next/link';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
+import { useAppSelector } from '../hooks/useAppSelector';
 import styled from 'styled-components';
 
 import { LOG_IN_REQUEST } from '../reducers/user';
@@ -14,7 +15,7 @@ const LoginError = styled.div`
 const LoginForm = () => {
   const [id, onChangeId] = useInput('');
   const [password, onChangePassword] = useInput('');
-  const { isLoggingIn, logInErrorReason } = useSelector((state) => state.user);
+  const { isLoggingIn, logInErrorReason } = useAppSelector((state) => state.user);
   const dispatch = useDispatch();
 
   const onSubmitForm = useCallback((e) => {
@@ -43,7 +44,7 @@ const LoginForm = () => {
       <LoginError>{logInErrorReason}</LoginError>
       <div style={{ marginTop: '10px' }}>
         <Button type="primary" htmlType="submit" loading={isLoggingIn}>로그인</Button>
-        <Link href="/signup"><a><Button>회원가입</Button></a></Link>
+        <Link href="/signup"><Button>회원가입</Button></Link>
       </div>
     </Form>
   );

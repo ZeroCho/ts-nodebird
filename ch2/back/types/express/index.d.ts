@@ -1,7 +1,7 @@
-import User from '../../models/user';
+import type UserModel from '../../models/user';
 
-declare module "express-serve-static-core" {
-    interface Request {
-        user?: User;
-    }
+declare global {
+  namespace Express {
+    interface User extends UserModel {}
+  }
 }

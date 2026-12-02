@@ -11,10 +11,10 @@ const router = express.Router();
 router.get('/:tag', async (req, res, next) => {
   try {
     let where = {};
-    if (parseInt(req.query.lastId, 10)) {
+    if (parseInt(String(req.query.lastId), 10)) {
       where = {
         id: {
-          [Sequelize.Op.lt]: parseInt(req.query.lastId, 10),
+          [Sequelize.Op.lt]: parseInt(String(req.query.lastId), 10),
         },
       };
     }
@@ -43,7 +43,7 @@ router.get('/:tag', async (req, res, next) => {
         }],
       }],
       order: [['createdAt', 'DESC']],
-      limit: parseInt(req.query.limit, 10),
+      limit: parseInt(String(req.query.limit), 10),
     });
     res.json(posts);
   } catch (e) {

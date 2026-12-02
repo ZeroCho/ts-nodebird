@@ -1,6 +1,7 @@
 import { Button, Form, Input } from 'antd';
 import React, { FC, useCallback, useEffect, useState } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
+import { useDispatch } from 'react-redux';
+import { useAppSelector } from '../hooks/useAppSelector';
 import Post from '../../back/models/post';
 import { ADD_COMMENT_REQUEST } from '../reducers/post';
 
@@ -10,8 +11,8 @@ interface Props {
 
 const CommentForm: FC<Props> = ({ post }) => {
   const [commentText, setCommentText] = useState('');
-  const { commentAdded, isAddingComment } = useSelector((state) => state.post);
-  const { me } = useSelector((state) => state.user);
+  const { commentAdded, isAddingComment } = useAppSelector((state) => state.post);
+  const { me } = useAppSelector((state) => state.user);
   const dispatch = useDispatch();
 
   const onSubmitComment = useCallback((e) => {

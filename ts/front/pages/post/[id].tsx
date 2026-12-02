@@ -1,5 +1,5 @@
 import React from 'react';
-import { useSelector } from 'react-redux';
+import { useAppSelector } from '../../hooks/useAppSelector';
 import PropTypes from 'prop-types';
 import Helmet from 'react-helmet';
 import { useRouter } from 'next/router';
@@ -10,7 +10,7 @@ import { backUrl } from '../../config/config';
 const Post = () => {
   const router = useRouter();
   const { id } = router.query;
-  const { singlePost } = useSelector((state) => state.post);
+  const { singlePost } = useAppSelector((state) => state.post);
   return (
     <>
       <Helmet
