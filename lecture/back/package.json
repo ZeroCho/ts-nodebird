@@ -20,11 +20,10 @@
     "@types/hpp": "^0.2.1",
     "@types/morgan": "^1.9.1",
     "@types/multer": "^1.4.4",
-    "@types/multer-s3": "^2.7.7",
+    "@types/multer-s3": "^3.0.3",
     "@types/node": "^14.6.2",
     "@types/passport": "^1.0.4",
-    "aws-sdk": "^2.743.0",
-    "bcrypt": "^5.0.0",
+    "bcrypt": "^6.0.0",
     "cookie-parser": "^1.4.5",
     "cors": "^2.8.5",
     "dotenv": "^8.2.0",
@@ -34,16 +33,22 @@
     "hpp": "^0.2.3",
     "morgan": "^1.10.0",
     "multer": "^2.5.0",
-    "multer-s3": "^2.9.0",
+    "multer-s3": "^3.0.1",
     "mysql2": "^3.26.0",
     "passport": "^0.4.1",
     "passport-local": "^1.0.0",
-    "sequelize": "^6.29.0",
+    "sequelize": "^6.37.8",
     "sequelize-cli": "^6.2.0",
-    "typescript": "^4.0.2"
+    "typescript": "^4.0.2",
+    "@aws-sdk/client-s3": "^3.1183.0"
   },
   "devDependencies": {
-    "nodemon": "^2.0.4",
+    "nodemon": "^3.1.14",
     "ts-node": "^9.0.0"
+  },
+  "overrides": {
+    "sequelize": {
+      "uuid": "^11.1.1"
+    }
   }
 }
