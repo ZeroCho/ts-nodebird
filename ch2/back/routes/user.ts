@@ -80,11 +80,14 @@ router.post('/login', isNotLoggedIn, (req, res, next) => {
     })(req, res, next);
 });
 
-router.post('/logout', isLoggedIn, (req, res) => {
-    req.logout();
-    req.session!.destroy(() => {
-        res.send('logout 성공');
+router.post('/logout', isLoggedIn, (req, res, next) => {
+  req.logout(error => {
+    if (error) return next(error);
+    req.session.destroy(error => {
+      if (error) return next(error);
+      res.send('logout 성공');
     });
+  });
 });
 
 interface IUser extends User {

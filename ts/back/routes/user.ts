@@ -76,15 +76,14 @@ router.get('/:id', async (req, res, next) => { // 남의 정보 가져오는 것
   }
 });
 
-router.post('/logout', (req, res) => { // /api/user/logout
-  req.logout();
-  if (req.session) {
-    req.session.destroy((err) => {
+router.post('/logout', (req, res, next) => {
+  req.logout(error => {
+    if (error) return next(error);
+    req.session.destroy(error => {
+      if (error) return next(error);
       res.send('logout 성공');
     });
-  } else {
-    res.send('logout 성공');
-  }
+  });
 });
 
 router.post('/login', (req, res, next) => { // POST /api/user/login
