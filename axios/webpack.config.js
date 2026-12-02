@@ -7,26 +7,18 @@ module.exports = {
   },
   module: {
     rules: [{
-      test: /.[jt]s?$/,
-      loader: 'awesome-typescript-loader',
-      options: {
-        useBabel: true,
-        babelOptions: {
-          babelrc: false,
-          presets: ['@babel/preset-env'],
-          plugins: [
-            'add-module-exports',
-          ]
-        },
-        babelCore: '@babel/core',
-      }
+      test: /\.ts$/,
+      exclude: /node_modules/,
+      loader: 'ts-loader',
     }],
   },
   output: {
     path: path.join(__dirname),
     filename: '[name].js',
     library: 'axios',
-    libraryTarget: "umd"
+    libraryTarget: 'umd',
+    libraryExport: 'default',
+    globalObject: 'globalThis'
   },
   resolve: {
     extensions: ['.ts', '.js'],
